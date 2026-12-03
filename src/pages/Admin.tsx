@@ -10,7 +10,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import {
-  Lock, LogOut, Upload, Trash2, Plus, Loader2, FileText,
+  Lock, LogOut, Upload, Trash2, Plus, Loader2, FileText, X,
 } from "lucide-react";
 import { authStore } from "@/lib/auth";
 import {
@@ -218,15 +218,28 @@ const Admin = () => {
               title="Surpresa de aniversário"
               className="h-full w-full border-0"
             />
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={dismissBirthdaySurprise}
-              className="absolute right-3 top-3 z-10 shadow-lg"
-            >
-              Não mostrar novamente hoje
-            </Button>
+            <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={dismissBirthdaySurprise}
+                className="shadow-lg"
+              >
+                Não mostrar novamente hoje
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon"
+                onClick={() => setShowBirthdaySurprise(false)}
+                aria-label="Fechar surpresa"
+                title="Fechar"
+                className="h-9 w-9 rounded-full shadow-lg"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
         </div>
       )}
