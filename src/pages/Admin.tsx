@@ -39,6 +39,17 @@ const Admin = () => {
   });
   const [uploading, setUploading] = useState(false);
   const [customName, setCustomName] = useState("");
+  const [showBirthdaySurprise, setShowBirthdaySurprise] = useState(() => {
+    const today = new Date();
+    if (today.getMonth() !== 9 || today.getDate() !== 15) return false;
+    return localStorage.getItem(`academic-assets-surpresa-luana-${today.getFullYear()}`) !== "dismissed";
+  });
+
+  function dismissBirthdaySurprise() {
+    const year = new Date().getFullYear();
+    localStorage.setItem(`academic-assets-surpresa-luana-${year}`, "dismissed");
+    setShowBirthdaySurprise(false);
+  }
 
   useEffect(() => {
     if (logged) refreshAll();
@@ -199,6 +210,26 @@ const Admin = () => {
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
+      {showBirthdaySurprise && (
+        <div className="fixed inset-0 z-[100] bg-black/80 p-2 sm:p-6">
+          <div className="relative mx-auto h-full w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow-2xl">
+            <iframe
+              src="/surpresa-luana.html"
+              title="Surpresa de aniversário"
+              className="h-full w-full border-0"
+            />
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={dismissBirthdaySurprise}
+              className="absolute right-3 top-3 z-10 shadow-lg"
+            >
+              Não mostrar novamente hoje
+            </Button>
+          </div>
+        </div>
+      )}
       <main className="container py-10 space-y-8">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
