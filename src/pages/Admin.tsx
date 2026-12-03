@@ -41,15 +41,59 @@ const Admin = () => {
   const [customName, setCustomName] = useState("");
   const [showBirthdaySurprise, setShowBirthdaySurprise] = useState(() => {
     const today = new Date();
-    if (today.getMonth() !== 9 || today.getDate() !== 15) return false;
-    return localStorage.getItem(`academic-assets-surpresa-luana-${today.getFullYear()}`) !== "dismissed";
+    const isBirthday = today.getMonth() === 9 && today.getDate() === 15;
+    // Liberação temporária para teste: somente em 03/12/2026,
+    // usando a data local do navegador e encerrando à meia-noite.
+    const isTemporaryTestDay =
+      today.getFullYear() === 2026 &&
+      today.getMonth() === 11 &&
+      today.getDate() === 3;
+
+    if (!isBirthday && !isTemporaryTestDay) return false;
+
+    const dismissalKey = isTemporaryTestDay
+      ? "academic-assets-surpresa-luana-teste-2026-12-03"
+      : `academic-assets-surpresa-luana-${today.getFullYear()}`;
+
+    return localStorage.getItem(dismissalKey) !== "dismissed";
   });
 
   function dismissBirthdaySurprise() {
-    const year = new Date().getFullYear();
-    localStorage.setItem(`academic-assets-surpresa-luana-${year}`, "dismissed");
+    const today = new Date();
+    const isTemporaryTestDay =
+      today.getFullYear() === 2026 &&
+      today.getMonth() === 11 &&
+      today.getDate() === 3;
+
+    const dismissalKey = isTemporaryTestDay
+      ? "academic-assets-surpresa-luana-teste-2026-12-03"
+      : `academic-assets-surpresa-luana-${today.getFullYear()}`;
+
+    localStorage.setItem(dismissalKey, "dismissed");
     setShowBirthdaySurprise(false);
   }
+
+  // Se o painel ficar aberto, fecha a liberação temporária exatamente à meia-noite.
+  useEffect(() => {
+    if (!showBirthdaySurprise) return;
+
+    const now = new Date();
+    const isTemporaryTestDay =
+      now.getFullYear() === 2026 &&
+      now.getMonth() === 11 &&
+      now.getDate() === 3;
+
+    if (!isTemporaryTestDay) return;
+
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0);
+    const timeout = window.setTimeout(
+      () => setShowBirthdaySurprise(false),
+      midnight.getTime() - now.getTime()
+    );
+
+    return () => window.clearTimeout(timeout);
+  }, [showBirthdaySurprise]);
 
   useEffect(() => {
     if (logged) refreshAll();
