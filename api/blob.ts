@@ -1,6 +1,16 @@
 // api/blob.ts
  
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+type VercelRequest = {
+  method?: string;
+  query: Record<string, string | string[] | undefined>;
+  headers: Record<string, string | string[] | undefined>;
+  body?: any;
+};
+
+type VercelResponse = {
+  status(code: number): VercelResponse;
+  json(body: unknown): VercelResponse;
+};
 import { put, del, list, type PutBlobResult } from "@vercel/blob";
  
 // Configuração Vercel
